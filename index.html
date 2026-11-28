@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10234b" />
+  <title>Faridpur Tutor Zone | Find the Right Tutor</title>
+  <meta name="description" content="Find a tutor in Faridpur by subject, class, location and budget." />
+  <style>
+    :root {
+      --navy:#10234b; --blue:#2864e8; --blue2:#477df0; --ink:#17233b;
+      --muted:#68758d; --line:#e5eaf2; --bg:#f6f8fc; --white:#fff;
+      --shadow:0 18px 55px rgba(20,43,87,.10);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
+    a{color:inherit;text-decoration:none}
+    button,select{font:inherit}
+    .container{width:min(1160px,calc(100% - 40px));margin:auto}
+    .topbar{background:#0b1937;color:#d9e4fb;font-size:12px;padding:9px 0}
+    .topbar .container{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    header{background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;backdrop-filter:blur(12px)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.5px;font-size:19px;color:var(--navy)}
+    .logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#3979f5,#1749c5);display:grid;place-items:center;color:white;box-shadow:0 8px 18px #2864e844}
+    .logo svg{width:24px;height:24px}
+    .navlinks{display:flex;align-items:center;gap:27px;color:#53617a;font-size:14px;font-weight:600}
+    .navlinks a:hover{color:var(--blue)}
+    .navactions{display:flex;align-items:center;gap:10px}
+    .btn{border:0;border-radius:11px;padding:12px 17px;font-weight:700;font-size:14px;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+    .btn:hover{transform:translateY(-1px)}
+    .btn-outline{background:white;border:1px solid #dce4f1;color:var(--navy)}
+    .btn-primary{background:var(--blue);color:white;box-shadow:0 8px 18px #2864e833}
+    .btn-primary:hover{background:#1c53d0}
+    .menu-btn{display:none;background:white;border:1px solid var(--line);border-radius:10px;padding:9px 12px;color:var(--navy)}
+    .hero{position:relative;overflow:hidden;background:radial-gradient(circle at 85% 15%,#315ebd 0,transparent 30%),linear-gradient(120deg,#0d1d40,#142e63 62%,#1c438a);color:white;padding:78px 0 88px}
+    .hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffffff18;border-radius:50%;pointer-events:none}
+    .hero:before{width:470px;height:470px;right:-140px;top:-210px}
+    .hero:after{width:330px;height:330px;right:-65px;top:-140px}
+    .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:48px;position:relative;z-index:1}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid #ffffff30;border-radius:99px;background:#ffffff0e;color:#dbe7ff;font-size:11px;font-weight:800;letter-spacing:1.15px}
+    .dot{width:7px;height:7px;border-radius:50%;background:#6ee7b7;box-shadow:0 0 0 4px #6ee7b722}
+    h1{font-size:clamp(38px,5vw,61px);line-height:1.07;letter-spacing:-2.5px;margin:22px 0 18px;max-width:650px}
+    h1 span{color:#8fb4ff}
+    .hero-copy{font-size:16px;line-height:1.8;color:#d0dcf4;max-width:550px;margin:0 0 28px}
+    .hero-points{display:flex;gap:20px;flex-wrap:wrap;color:#e3ebfb;font-size:12px;font-weight:600}
+    .hero-points span{display:flex;align-items:center;gap:7px}
+    .check{color:#75e0b5;font-weight:900}
+    .search-card{background:white;color:var(--ink);border-radius:20px;padding:24px;box-shadow:0 25px 70px #06143266;position:relative}
+    .search-card h2{font-size:19px;margin:0 0 5px;letter-spacing:-.4px}
+    .search-card>p{margin:0 0 20px;color:var(--muted);font-size:13px}
+    .field{margin-bottom:13px}
+    .field label{display:block;font-size:12px;font-weight:750;color:#45536c;margin-bottom:7px}
+    .select-wrap{position:relative}
+    select{width:100%;appearance:none;background:#f7f9fd;border:1px solid #e3e9f3;border-radius:10px;padding:13px 40px 13px 13px;color:#33415b;outline:none;font-size:13px}
+    select:focus{border-color:#7da2f8;box-shadow:0 0 0 3px #2864e817}
+    .select-wrap:after{content:"⌄";position:absolute;right:14px;top:8px;color:#71809a;font-size:19px;pointer-events:none}
+    .search-submit{width:100%;margin-top:5px;padding:14px}
+    .search-note{font-size:11px;color:#8994a8;text-align:center;margin:12px 0 0}
+    .section{padding:76px 0}
+    .section-head{text-align:center;max-width:650px;margin:0 auto 36px}
+    .kicker{font-size:11px;font-weight:850;letter-spacing:1.4px;color:var(--blue);text-transform:uppercase}
+    h2.section-title{font-size:clamp(27px,3vw,36px);letter-spacing:-1.1px;margin:10px 0;color:var(--navy)}
+    .section-desc{color:var(--muted);font-size:14px;line-height:1.7;margin:0}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .step{background:white;border:1px solid var(--line);border-radius:17px;padding:25px;box-shadow:0 8px 25px #142b5707}
+    .step-icon{width:47px;height:47px;border-radius:14px;background:#edf3ff;color:var(--blue);display:grid;place-items:center;margin-bottom:18px}
+    .step-icon svg{width:23px;height:23px}
+    .step h3{margin:0 0 8px;font-size:16px;color:var(--navy)}
+    .step p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+    .location-section{background:white;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .locations{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .location{border:1px solid var(--line);border-radius:12px;padding:15px 16px;display:flex;align-items:center;gap:11px;color:#34425c;font-size:13px;font-weight:650;background:#fff}
+    .pin{width:32px;height:32px;border-radius:10px;background:#eff4ff;color:var(--blue);display:grid;place-items:center;flex:none}
+    .location small{display:block;color:#8a95a8;font-size:10px;font-weight:500;margin-top:3px}
+    .cta{padding:0 0 76px}
+    .cta-box{background:linear-gradient(115deg,#1744a0,#2864e8);border-radius:22px;padding:36px 40px;color:white;display:flex;align-items:center;justify-content:space-between;gap:25px;box-shadow:0 18px 45px #245dd52b}
+    .cta-box h2{font-size:25px;letter-spacing:-.7px;margin:0 0 8px}
+    .cta-box p{margin:0;color:#d9e5ff;font-size:13px;line-height:1.7}
+    .cta-box .btn{background:white;color:#1744a0;white-space:nowrap}
+    footer{background:#0b1937;color:#c4d1e9;padding:38px 0 22px}
+    .footer-main{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;padding-bottom:28px}
+    footer .brand{color:white}
+    .footer-copy{font-size:12px;color:#9eafd0;max-width:330px;line-height:1.7;margin-top:13px}
+    .footer-links{display:flex;gap:22px;align-items:center;font-size:12px;color:#c4d1e9}
+    .copyright{border-top:1px solid #ffffff18;padding-top:18px;color:#8295b8;font-size:11px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#10234b;color:white;padding:13px 18px;border-radius:12px;font-size:13px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:calc(100% - 32px);text-align:center}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:850px){.navlinks{gap:15px}.hero-grid{gap:28px}.hero{padding:62px 0 70px}}
+    @media(max-width:700px){
+      .container{width:min(100% - 30px,560px)}
+      .topbar .container{justify-content:center;text-align:center}
+      .nav{height:67px}.navlinks,.navactions{display:none}.menu-btn{display:block}
+      .nav.mobile-open{height:auto;align-items:flex-start;flex-wrap:wrap;padding:14px 0}
+      .nav.mobile-open .navlinks{display:flex;order:3;width:100%;flex-direction:column;align-items:flex-start;padding:12px 0 4px;gap:16px}
+      .hero{padding:48px 0 58px}.hero-grid{grid-template-columns:1fr;gap:30px}
+      h1{font-size:43px;letter-spacing:-1.8px;margin-top:18px}
+      .hero-copy{font-size:14px}.search-card{padding:20px}
+      .section{padding:58px 0}.steps{grid-template-columns:1fr;gap:13px}
+      .step{padding:20px}.locations{grid-template-columns:1fr 1fr;gap:9px}
+      .location{padding:12px 10px;font-size:11px;gap:8px}
+      .pin{width:29px;height:29px}
+      .cta{padding-bottom:55px}.cta-box{padding:27px 22px;align-items:flex-start;flex-direction:column}
+      .cta-box h2{font-size:22px}.footer-main{flex-direction:column}.footer-links{flex-wrap:wrap}
+    }
+    @media(max-width:390px){.locations{grid-template-columns:1fr}h1{font-size:38px}}
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container"><span>Local tutor discovery for Faridpur</span><span>Learn better. Grow together.</span></div>
+  </div>
+  <header>
+    <div class="container nav" id="nav">
+      <a class="brand" href="#" aria-label="Faridpur Tutor Zone home">
+        <span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 8 9-5 9 5-9 5-9-5Z"/><path d="M7 10.2V15c3.2 2.5 6.8 2.5 10 0v-4.8M21 8v7"/></svg></span>
+        <span>Faridpur Tutor Zone</span>
+      </a>
+      <nav class="navlinks" aria-label="Main navigation">
+        <a href="#find">Find Tutors</a><a href="#how">How It Works</a><a href="#areas">Locations</a>
+      </nav>
+      <div class="navactions">
+        <button class="btn btn-outline" onclick="showMessage('Student and tutor login will be connected in the next development phase.')">Log in</button>
+        <button class="btn btn-primary" onclick="showMessage('Tutor registration will be available after Firebase setup.')">Become a Tutor</button>
+      </div>
+      <button class="menu-btn" onclick="toggleMenu()" aria-label="Toggle navigation">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="find">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> MADE FOR FARIDPUR</div>
+          <h1>Find the right tutor. <span>Build your future.</span></h1>
+          <p class="hero-copy">Discover tutors who match your class, subject, location and budget. A simpler way for students and tutors across Faridpur to connect.</p>
+          <div class="hero-points">
+            <span><b class="check">✓</b> Local tutor discovery</span>
+            <span><b class="check">✓</b> Subject-based search</span>
+            <span><b class="check">✓</b> Tutor approval system</span>
+          </div>
+        </div>
+        <div class="search-card">
+          <h2>Find your perfect tutor</h2>
+          <p>Choose your preferences to get started.</p>
+          <form id="searchForm">
+            <div class="field">
+              <label for="subject">What do you want to learn?</label>
+              <div class="select-wrap"><select id="subject" required>
+                <option value="">Select a subject</option>
+                <option>Mathematics</option><option>English</option><option>Physics</option>
+                <option>Chemistry</option><option>Biology</option><option>ICT</option>
+                <option>Bangla</option><option>All subjects</option>
+              </select></div>
+            </div>
+            <div class="field">
+              <label for="level">Which class or level?</label>
+              <div class="select-wrap"><select id="level" required>
+                <option value="">Select class / level</option>
+                <option>Class 1–5</option><option>Class 6–8</option><option>Class 9–10</option>
+                <option>Class 11–12</option><option>University</option><option>Admission preparation</option>
+              </select></div>
+            </div>
+            <div class="field">
+              <label for="area">Where do you need a tutor?</label>
+              <div class="select-wrap"><select id="area" required>
+                <option value="">Select an upazila</option>
+                <option>Faridpur Sadar</option><option>Boalmari</option><option>Alfadanga</option>
+                <option>Madhukhali</option><option>Bhanga</option><option>Nagarkanda</option>
+                <option>Sadarpur</option><option>Charbhadrasan</option><option>Saltha</option>
+              </select></div>
+            </div>
+            <button class="btn btn-primary search-submit" type="submit">Search Tutors <span aria-hidden="true">→</span></button>
+          </form>
+          <p class="search-note">Tutor profiles will appear after they are reviewed and approved.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Simple process</div>
+          <h2 class="section-title">Your learning journey starts here</h2>
+          <p class="section-desc">Finding a tutor should be simple. Follow three easy steps to connect with the right teacher.</p>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <div class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></div>
+            <h3>1. Search your tutor</h3><p>Select your subject, class and preferred area in Faridpur to narrow down your search.</p>
+          </article>
+          <article class="step">
+            <div class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.4-4 2.6-6 6.5-6s6.1 2 6.5 6M17 8h5m-2.5-2.5v5"/></svg></div>
+            <h3>2. Choose your match</h3><p>Compare tutor profiles, teaching preferences and fees before sending a request.</p>
+          </article>
+          <article class="step">
+            <div class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 8 9-5 9 5-9 5-9-5Z"/><path d="M7 10v5c3 2.5 7 2.5 10 0v-5M21 8v7"/></svg></div>
+            <h3>3. Start learning</h3><p>Once your tutor accepts the request, coordinate the details and begin your lessons.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section location-section" id="areas">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Local coverage</div>
+          <h2 class="section-title">Find tutors across Faridpur</h2>
+          <p class="section-desc">We are starting with all nine upazilas of Faridpur district. More local area options can be added later.</p>
+        </div>
+        <div class="locations">
+          <div class="location"><span class="pin">⌖</span><span>Faridpur Sadar<small>Faridpur</small></span></div>
+          <div class="location"><span class="pin">⌖</span><span>Boalmari<small>Faridpur</small></span></div>
+          <div class="location"><span class="pin">⌖</span><span>Alfadanga<small>Faridpur</small></span></div>
+          <div class="location"><span class="pin">⌖</span><span>Madhukhali<small>Faridpur</small></span></div>
+          <div class="location"><span class="pin">⌖</span><span>Bhanga<small>Faridpur</small></span></div>
+          <div class="location"><span class="pin">⌖</span><span>Nagarkanda<small>Faridpur</small></span></div>
+          <div class="location"><span class="pin">⌖</span><span>Sadarpur<small>Faridpur</small></span></div>
+          <div class="location"><span class="pin">⌖</span><span>Charbhadrasan<small>Faridpur</small></span></div>
+          <div class="location"><span class="pin">⌖</span><span>Saltha<small>Faridpur</small></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <div class="cta-box">
+          <div><h2>Are you a tutor in Faridpur?</h2><p>Create your teaching profile and help students find you.<br>Profiles will be visible after admin review.</p></div>
+          <button class="btn" onclick="showMessage('Tutor registration will be built in the next phase.')">Join as a Tutor <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-main">
+        <div>
+          <a class="brand" href="#"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 8 9-5 9 5-9 5-9-5Z"/><path d="M7 10.2V15c3.2 2.5 6.8 2.5 10 0v-4.8M21 8v7"/></svg></span><span>Faridpur Tutor Zone</span></a>
+          <p class="footer-copy">A local platform designed to help students and tutors connect across Faridpur, Bangladesh.</p>
+        </div>
+        <div class="footer-links"><a href="#find">Find Tutors</a><a href="#how">How It Works</a><a href="#areas">Locations</a></div>
+      </div>
+      <div class="copyright"><span>© <span id="year"></span> Faridpur Tutor Zone. All rights reserved.</span><span>Made for learners in Faridpur.</span></div>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    function showMessage(message){
+      const toast=document.getElementById('toast');
+      toast.textContent=message;toast.classList.add('show');
+      clearTimeout(window.toastTimer);
+      window.toastTimer=setTimeout(()=>toast.classList.remove('show'),3200);
+    }
+    function toggleMenu(){document.getElementById('nav').classList.toggle('mobile-open')}
+    document.getElementById('searchForm').addEventListener('submit',function(event){
+      event.preventDefault();
+      const subject=document.getElementById('subject').value;
+      const level=document.getElementById('level').value;
+      const area=document.getElementById('area').value;
+      showMessage(`Search selected: ${subject} • ${level} • ${area}. Tutor search will work after Firebase integration.`);
+    });
+  </script>
+</body>
+</html>

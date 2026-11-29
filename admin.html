@@ -1,0 +1,7 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Admin | Faridpur Tutor Zone</title><link rel="stylesheet" href="css/style.css"></head><body>
+<header class="header"><a class="brand" href="index.html"><span class="logo">🎓</span> Faridpur Tutor Zone Admin</a><div><span id="adminEmail" class="muted"></span> <button class="btn small" id="logoutBtn">Log out</button></div></header>
+<main class="wrap dashboard"><div class="page-head"><span class="eyebrow blue">ADMIN AREA</span><h1>Tutor management</h1><p>Review applications and manage tutor profiles.</p></div>
+<div class="cards" id="stats"><article class="card"><h3>Pending</h3><p id="pendingCount">—</p></article><article class="card"><h3>Approved</h3><p id="approvedCount">—</p></article><article class="card"><h3>Rejected</h3><p id="rejectedCount">—</p></article></div>
+<div class="filters" style="margin-top:22px"><label>Status<select id="filter"><option value="all">All tutors</option><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option></select></label><button class="btn" id="refreshBtn">Refresh</button></div>
+<p id="message" class="message" role="status">Loading tutor profiles…</p><div id="tutorList" class="cards"></div></main>
+<script type="module" src="js/admin.js"></script></body></html>

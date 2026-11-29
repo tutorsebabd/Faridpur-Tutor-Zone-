@@ -1,1 +1,19 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign up | Faridpur Tutor Zone</title><link rel="stylesheet" href="css/style.css"></head><body class="auth"><main class="card"><a href="index.html">← Home</a><h1>Faridpur Tutor Zone</h1><h2>Create account</h2><form id="signupForm"><label>Account type<select id="role"><option value="student">Student</option><option value="tutor">Tutor</option></select></label><label>Full name<input id="name" required></label><label>Email<input id="email" type="email" required></label><label>Phone<input id="phone" required></label><label>Password<input id="password" type="password" minlength="6" required></label><section id="tutorFields" hidden><label>Qualification<input id="qualification"></label><label>Subject<select id="subject"><option>Mathematics</option><option>English</option><option>Physics</option><option>Chemistry</option><option>Biology</option><option>ICT</option><option>Bangla</option></select></label><label>Class<select id="classLevel"><option>Class 1–5</option><option>Class 6–8</option><option>Class 9–10</option><option>Class 11–12</option><option>University</option></select></label><label>Upazila<select id="upazila"><option>Faridpur Sadar</option><option>Boalmari</option><option>Alfadanga</option><option>Madhukhali</option><option>Bhanga</option><option>Nagarkanda</option><option>Sadarpur</option><option>Charbhadrasan</option><option>Saltha</option></select></label><label>Monthly fee (BDT)<input id="fee" type="number" min="0"></label><label>Teaching mode<select id="mode"><option>Offline</option><option>Online</option><option>Both</option></select></label></section><button>Create account</button><p id="msg"></p></form><p>Already registered? <a href="login.html">Log in</a></p></main><script type="module" src="js/auth.js"></script></body></html>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Create account | Faridpur Tutor Zone</title><link rel="stylesheet" href="css/style.css"></head><body class="auth-bg">
+<header class="header"><a class="brand" href="index.html"><span class="logo">🎓</span> Faridpur Tutor Zone</a><a href="login.html">Log in</a></header>
+<main class="auth-card"><a class="back" href="index.html">← Home</a><h1>Create your account</h1><p>Join Faridpur Tutor Zone as a student or tutor.</p>
+<form id="signupForm">
+<label>Account type<select id="role" required><option value="student">Student</option><option value="tutor">Tutor</option></select></label>
+<label>Full name<input id="name" required minlength="2" maxlength="60" autocomplete="name"></label>
+<label>Email address<input id="email" type="email" required autocomplete="email"></label>
+<label>Password<input id="password" type="password" required minlength="6" autocomplete="new-password"></label>
+
+<div id="tutorFields" hidden>
+<label>Subjects you teach<input id="subjects" placeholder="Mathematics, English"></label>
+<label>Classes / Levels<input id="classes" placeholder="Class 9–10, HSC"></label>
+<label>Upazila<select id="upazila"><option value="">Select upazila</option><option>Faridpur Sadar</option><option>Boalmari</option><option>Alfadanga</option><option>Madhukhali</option><option>Bhanga</option><option>Nagarkanda</option><option>Sadarpur</option><option>Charbhadrasan</option><option>Saltha</option></select></label>
+<label>Monthly fee (BDT)<input id="fee" type="number" min="0" placeholder="e.g. 3000"></label>
+<label>Teaching mode<select id="mode"><option>In-person</option><option>Online</option><option>Both</option></select></label>
+</div>
+<button class="btn full" id="submitBtn">Create account</button><p id="message" class="message" role="status"></p>
+</form><p class="muted">Already registered? <a href="login.html">Log in</a></p></main>
+<script type="module" src="js/signup.js"></script></body></html>

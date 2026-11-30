@@ -4,12 +4,14 @@ import { getAuth } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-aut
 import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "PASTE_API_KEY",
-  authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
-  projectId: "PASTE_PROJECT_ID",
-  storageBucket: "PASTE_PROJECT_ID.appspot.com",
-  messagingSenderId: "PASTE_MESSAGING_SENDER_ID",
-  appId: "PASTE_APP_ID"
+  apiKey: "AIzaSyAbYzItJqG4s-dFsufsRqCS1nuWDQuIOI4",
+  authDomain: "faridpur-tutor-zone.firebaseapp.com",
+  databaseURL: "https://faridpur-tutor-zone-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "faridpur-tutor-zone",
+  storageBucket: "faridpur-tutor-zone.firebasestorage.app",
+  messagingSenderId: "387957800357",
+  appId: "1:387957800357:web:7b198c8e0df9051d7e7c4c",
+  measurementId: "G-NSP0H8GXZW"
 };
 
 export const configured = !Object.values(firebaseConfig).some(v => v.startsWith("PASTE_"));

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Faridpur Tutor Zone">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3b7bff"/>
+      <stop offset="1" stop-color="#0f3a9e"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="28" fill="url(#bg)"/>
+  <!-- graduation cap -->
+  <path d="M38 52v13c0 9 44 9 44 0V52L60 61z" fill="#cfe0ff"/>
+  <path d="M60 20 102 39 60 58 18 39z" fill="#fff"/>
+  <path d="M96 41v21" stroke="#ffc107" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="96" cy="66" r="4.2" fill="#ffc107"/>
+  <!-- open book -->
+  <path d="M22 80c14-6 28-4 38 3 10-7 24-9 38-3v19c-14-6-28-4-38 3-10-7-24-9-38-3z" fill="#fff"/>
+  <path d="M60 83v19" stroke="#3b7bff" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- accent -->
+  <path d="M34 110q26 6 52 0" fill="none" stroke="#ffc107" stroke-width="3.6" stroke-linecap="round"/>
+</svg>

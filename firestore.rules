@@ -1,0 +1,128 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function owner(uid) { return signedIn() && request.auth.uid == uid; }
+    function approvedTutor() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'tutor'
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.status == 'approved';
+    }
+    function admin() {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'tutorseba.bd@gmail.com';
+    }
+    match /users/{uid} {
+      allow read: if admin() || owner(uid)
+        || (resource.data.role == 'tutor' && resource.data.status == 'approved');
+      allow create: if owner(uid)
+        && request.resource.data.uid == uid
+        && request.resource.data.role in ['student','tutor']
+        && ((request.resource.data.role == 'student' && request.resource.data.status == 'active')
+          || (request.resource.data.role == 'tutor' && request.resource.data.status == 'pending'));
+      // Admin can only edit tutor profiles/status, never convert user roles.
+      allow update: if admin()
+        && resource.data.role == 'tutor'
+        && request.resource.data.role == 'tutor'
+        && request.resource.data.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['name','subjects','classes','upazila','fee','mode','status','whatsapp','teaching','education']);
+      // Owners may edit only profile fields; uid, role, and status remain immutable.
+      allow update: if owner(uid)
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.status == resource.data.status
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['name','subjects','classes','upazila','fee','mode','whatsapp','teaching','education']);
+      allow delete: if admin() && resource.data.role == 'tutor';
+    }
+
+    // Private contact data (email): only the owner and admin can read it.
+    match /userPrivate/{uid} {
+      allow read: if admin() || owner(uid);
+      allow create: if owner(uid) && request.resource.data.uid == uid
+        && request.resource.data.keys().hasOnly(['uid','email']);
+      allow update: if false;
+      allow delete: if admin();
+    }
+
+    // Student WhatsApp: visible only to admin, the student, and approved tutors.
+    match /studentContacts/{uid} {
+      allow read: if admin() || owner(uid) || approvedTutor();
+      allow create: if owner(uid) && request.resource.data.uid == uid
+        && request.resource.data.keys().hasOnly(['uid','whatsapp'])
+        && request.resource.data.whatsapp is string
+        && request.resource.data.whatsapp.matches('^8801[3-9][0-9]{8}$')
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'student';
+      allow update: if owner(uid) && request.resource.data.uid == uid
+        && request.resource.data.keys().hasOnly(['uid','whatsapp'])
+        && request.resource.data.whatsapp.matches('^8801[3-9][0-9]{8}$');
+      allow delete: if false;
+    }
+
+    // Tutors ask admin to delete their profile.
+    match /deleteRequests/{uid} {
+      allow read: if admin() || owner(uid);
+      allow create: if owner(uid) && request.resource.data.uid == uid
+        && request.resource.data.keys().hasOnly(['uid','name','status','createdAt'])
+        && request.resource.data.status == 'pending'
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'tutor';
+      allow update: if false;
+      allow delete: if admin() || owner(uid);
+    }
+
+    // Payment settings (fee + bKash/Nagad numbers): public read, admin write.
+    match /settings/{id} {
+      allow read: if true;
+      allow write: if admin();
+    }
+
+    function validPayment() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['uid','name','method','senderNumber','trxId','amount','image','status','adminNote','createdAt'])
+        && d.uid == request.auth.uid
+        && d.status == 'pending'
+        && d.method in ['bKash','Nagad']
+        && d.senderNumber is string && d.senderNumber.matches('^8801[3-9][0-9]{8}$')
+        && d.trxId is string && d.trxId.matches('^[A-Z0-9]{6,20}$')
+        && d.image is string && d.image.size() < 700000
+        && exists(/databases/$(database)/documents/settings/payment)
+        && d.amount == get(/databases/$(database)/documents/settings/payment).data.amount
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'tutor';
+    }
+
+    // Tutor verification payments (screenshot kept as a small compressed image).
+    match /payments/{uid} {
+      allow read: if admin() || owner(uid);
+      allow create: if owner(uid) && validPayment();
+      allow update: if (admin()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','adminNote'])
+          && request.resource.data.status in ['pending','accepted','rejected'])
+        || (owner(uid) && resource.data.status == 'rejected' && validPayment());
+      allow delete: if admin();
+    }
+
+    match /studentAds/{adId} {
+      // Public sees approved ads only; students see their own; admin sees all.
+      allow read: if admin() || resource.data.status == 'approved'
+        || (signedIn() && resource.data.studentUid == request.auth.uid);
+      allow create: if signedIn()
+        && request.resource.data.studentUid == request.auth.uid
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'student'
+        && request.resource.data.status == 'pending'
+        && request.resource.data.subject is string && request.resource.data.subject.size() <= 300
+        && request.resource.data.classes is string && request.resource.data.classes.size() <= 300
+        && request.resource.data.upazila is string
+        && request.resource.data.budget is number
+        && request.resource.data.mode is string
+        && request.resource.data.details is string && request.resource.data.details.size() <= 500;
+      // Admin can only change status.
+      allow update: if admin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status in ['pending','approved','rejected'];
+      allow delete: if admin() || (signedIn() && resource.data.studentUid == request.auth.uid);
+    }
+  }
+}

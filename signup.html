@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Create account | Faridpur Tutor Zone</title><link rel="icon" type="image/svg+xml" href="img/favicon.svg"><link rel="icon" type="image/png" href="img/favicon.png"><link rel="stylesheet" href="css/style.css"></head><body class="auth-bg">
+<header class="header"><a class="brand" href="index.html"><img class="logo-img" src="img/logo.svg" alt="" width="42" height="42"><span class="brand-text"><b>Faridpur</b><small>Tutor <em>Zone</em></small></span></a><a href="login.html">Log in</a></header>
+<main class="auth-card"><a class="back" href="index.html">← Home</a><h1>Create your account</h1><p>Join Faridpur Tutor Zone as a student or tutor.</p>
+<form id="signupForm">
+<label>Account type<select id="role" required><option value="student">Student</option><option value="tutor">Tutor</option></select></label>
+<label>Full name<input id="name" required minlength="2" maxlength="60" autocomplete="name"></label>
+<label>Email address<input id="email" type="email" required autocomplete="email"></label>
+<label>Password<input id="password" type="password" required minlength="6" autocomplete="new-password"></label>
+
+<div id="studentFields"><label>WhatsApp number (শুধু admin ও approved tutor দেখতে পাবে)<input id="swhatsapp" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX"></label></div>
+<div id="tutorFields" hidden>
+<div id="teachPicker"></div>
+<div id="eduPicker"></div>
+<label>Upazila<select id="upazila"><option value="">Select upazila</option><option>Faridpur Sadar</option><option>Boalmari</option><option>Alfadanga</option><option>Madhukhali</option><option>Bhanga</option><option>Nagarkanda</option><option>Sadarpur</option><option>Charbhadrasan</option><option>Saltha</option></select></label>
+<label>WhatsApp number (public, students এই নম্বরে যোগাযোগ করবে)<input id="whatsapp" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX"></label>
+<label>Monthly fee (BDT)<input id="fee" type="number" min="0" placeholder="e.g. 3000"></label>
+<label>Teaching mode<select id="mode"><option>In-person</option><option>Online</option><option>Both</option></select></label>
+</div>
+<button class="btn full" id="submitBtn">Create account</button><p id="message" class="message" role="status"></p>
+</form><p class="muted">Already registered? <a href="login.html">Log in</a></p></main>
+<script type="module" src="js/signup.js"></script><script src="js/anim.js" defer></script></body></html>
